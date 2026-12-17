@@ -17,8 +17,8 @@ This is the first stage of a growing DevOps / MLOps lab. Next come Ansible, Kube
 4. [Measured performance](#4-measured-performance)
 5. [Repo layout and where files go on the server](#5-repo-layout-and-where-files-go-on-the-server)
 6. [Problems I ran into and how I solved them](#6-problems-i-ran-into-and-how-i-solved-them)
-7. [How this maps to MLOps](#7-how-this-maps-to-mlops)
-8. [Next steps](#8-next-steps)
+7. [Next steps](#7-next-steps)
+
 
 ---
 
@@ -187,21 +187,7 @@ After a change: `sudo systemctl daemon-reload` (for the user Quadlet: `systemctl
 
 ---
 
-## 7. How this maps to MLOps
-
-| MLOps / DevOps concept | In this lab | Next level |
-|---|---|---|
-| **Model serving** | Ollama serves the LLM over an HTTP API, keeps it in RAM (`KEEP_ALIVE`), limits loaded models (`MAX_LOADED_MODELS`) | vLLM / KServe on Kubernetes |
-| **Inference metrics / monitoring** | Custom exporter: tokens/s, latency, cold start (model load) in Prometheus and Grafana | Alertmanager rules, latency SLOs |
-| **Infrastructure as code** | All config (Quadlets, systemd units, Prometheus, Grafana provisioning) lives as files in Git | Ansible playbook that builds the server from scratch, later Helm/Terraform |
-| **Containers and orchestration** | Podman Quadlets: systemd manages containers (restart, ordering, boot) | k3s: Deployment, Service, PVC, ConfigMap |
-| **Security** | Rootless container for the app, SELinux enforcing, APIs bound to localhost, `DynamicUser` | firewalld rules, Secrets, NetworkPolicy |
-| **RAG / embeddings** | `nomic-embed-text` + Open WebUI Knowledge, fully local | Vector database as a separate service |
-| **Capacity / resources** | RAM budget: model ~19 GB + context + services within 32 GB | Resource requests/limits in Kubernetes |
-
----
-
-## 8. Next steps
+## 7. Next steps
 
 **Not done yet:**
 
