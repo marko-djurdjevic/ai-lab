@@ -1,0 +1,16 @@
+# /etc/systemd/system/ollama-exporter.service
+[Unit]
+Description=Ollama Prometheus exporter
+After=ollama.service
+Wants=ollama.service
+
+[Service]
+ExecStart=/usr/bin/python3 /usr/local/bin/ollama_exporter.py
+Environment=BENCH_MODELS=qwen3:30b-a3b
+Environment=BENCH_INTERVAL=600
+# systemd creates a throwaway unprivileged user just for this process
+DynamicUser=yes
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

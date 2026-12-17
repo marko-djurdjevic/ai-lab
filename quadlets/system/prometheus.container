@@ -1,0 +1,18 @@
+# /etc/containers/systemd/prometheus.container  (rootful)
+# Port 9091 because Cockpit (cockpit.socket) owns 9090 on RHEL
+[Unit]
+Description=Prometheus
+
+[Container]
+Image=quay.io/prometheus/prometheus:latest
+ContainerName=prometheus
+Network=host
+Volume=/etc/prometheus:/etc/prometheus:Z
+Volume=prometheus-data:/prometheus
+Exec=--config.file=/etc/prometheus/prometheus.yml --storage.tsdb.path=/prometheus --storage.tsdb.retention.time=30d --web.listen-address=127.0.0.1:9091
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

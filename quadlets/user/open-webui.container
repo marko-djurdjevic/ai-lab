@@ -1,0 +1,21 @@
+# ~/.config/containers/systemd/open-webui.container  (rootless, user marko, linger enabled)
+[Unit]
+Description=Open WebUI
+After=network-online.target
+
+[Container]
+Image=ghcr.io/open-webui/open-webui:main
+ContainerName=open-webui
+Network=host
+Volume=open-webui:/app/backend/data
+Environment=PORT=3000
+Environment=OLLAMA_BASE_URL=http://127.0.0.1:11434
+Environment=OFFLINE_MODE=true
+Environment=HF_HUB_OFFLINE=1
+
+[Service]
+Restart=always
+TimeoutStartSec=900
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,6 @@
+# /etc/prometheus/prometheus.yml  (compact "flow" YAML style: fewer indentation mistakes)
+global: {scrape_interval: 15s}
+scrape_configs:
+  - {job_name: prometheus, static_configs: [{targets: ["127.0.0.1:9091"]}]}
+  - {job_name: node,       static_configs: [{targets: ["127.0.0.1:9100"]}]}
+  - {job_name: ollama, scrape_interval: 30s, static_configs: [{targets: ["127.0.0.1:9877"]}]}

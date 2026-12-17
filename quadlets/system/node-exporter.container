@@ -1,0 +1,19 @@
+# /etc/containers/systemd/node-exporter.container  (rootful)
+[Unit]
+Description=Prometheus node_exporter
+
+[Container]
+Image=quay.io/prometheus/node-exporter:latest
+ContainerName=node-exporter
+Network=host
+PodmanArgs=--pid=host
+Volume=/:/host:ro,rslave
+# reads the whole host root FS (read-only), which SELinux would otherwise block
+SecurityLabelDisable=true
+Exec=--path.rootfs=/host --web.listen-address=127.0.0.1:9100
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
