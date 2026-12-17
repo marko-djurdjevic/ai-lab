@@ -1,4 +1,4 @@
-# ai-lab
+# Ai-lab
 
 A self-hosted, offline-first LLM server on an old ThinkPad running RHEL 10. Ollama serves `qwen3:30b-a3b` on CPU only, Open WebUI runs as a rootless Podman Quadlet, and a Prometheus + Grafana stack (with a custom Python exporter) tracks hardware and LLM performance: tokens/s, latency and model load time. Everything is managed by systemd and kept as config files in this repo.
 
